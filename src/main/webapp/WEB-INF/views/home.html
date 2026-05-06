@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <title>RikkeiMall - Trang chủ</title>
+    <style>
+        body { font-family: Arial, sans-serif; background-color: #f4f4f9; padding: 50px; text-align: center; }
+        .container { background-color: white; padding: 40px; border-radius: 8px; box-shadow: 0 4px 8px rgba(0,0,0,0.1); max-width: 500px; margin: auto; }
+        h1 { color: #333; }
+        .welcome-text { font-size: 20px; color: #5cb85c; margin-bottom: 20px; }
+        .btn { display: inline-block; padding: 10px 20px; text-decoration: none; border-radius: 4px; color: white; margin: 5px; border: none; cursor: pointer; font-size: 16px; }
+        .btn-login { background-color: #007bff; }
+        .btn-logout { background-color: #d9534f; }
+        .btn-buy { background-color: #ff9800; }
+        .lang-switch { margin-bottom: 20px; }
+        .lang-switch a { text-decoration: none; color: #007bff; padding: 0 10px; font-weight: bold; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <!-- Tiêu đề hỗ trợ Đa ngôn ngữ từ file messages.properties -->
+    <h1 th:text="#{msg.welcome}">Hệ thống Quản lý RikkeiMall</h1>
+
+    <!-- Chuyển đổi ngôn ngữ Tiếng Việt / Tiếng Anh -->
+    <div class="lang-switch">
+        <a th:href="@{/(lang='vi')}">Tiếng Việt</a> |
+        <a th:href="@{/(lang='en')}">English</a>
+    </div>
+
+    <!-- Nếu CÓ username (Đã đăng nhập) -->
+    <div th:if="${username != null}">
+        <p class="welcome-text">Xin chào, <b th:text="${username}"></b>! Bạn đã đăng nhập thành công.</p>
+
+        <!-- Nút Mua ngay (hỗ trợ I18N) -->
+        <a th:href="@{/order/step1}" class="btn btn-buy" th:text="#{btn.buy}">Mua ngay</a>
+
+        <a href="/logout" class="btn btn-logout">Đăng xuất</a>
+    </div>
+
+    <!-- Nếu KHÔNG CÓ username (Chưa đăng nhập) -->
+    <div th:unless="${username != null}">
+        <p>Bạn hiện chưa đăng nhập vào hệ thống mua sắm.</p>
+        <a href="/users/login" class="btn btn-login">Đăng nhập ngay</a>
+    </div>
+</div>
+
+</body>
+</html>

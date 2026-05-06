@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <title>Bước 1 - Nhập địa chỉ</title>
+    <style>
+        body { font-family: 'Segoe UI', Arial, sans-serif; background-color: #f4f4f9; display: flex; justify-content: center; align-items: center; min-height: 100vh; margin: 0; color: #333; }
+        .card { background-color: white; padding: 40px; border-radius: 12px; box-shadow: 0 8px 16px rgba(0,0,0,0.08); width: 100%; max-width: 450px; }
+        .stepper { display: flex; justify-content: space-between; margin-bottom: 30px; color: #aaa; font-weight: bold; font-size: 14px; }
+        .stepper span.active { color: #007bff; border-bottom: 2px solid #007bff; padding-bottom: 5px; }
+        h2 { text-align: center; margin-top: 0; color: #2c3e50; font-size: 22px; }
+        .form-group { margin-bottom: 20px; }
+        label { display: block; margin-bottom: 8px; font-weight: 600; color: #555; }
+        input[type="text"] { width: 100%; padding: 12px; border: 1px solid #ddd; border-radius: 6px; box-sizing: border-box; font-size: 15px; transition: border-color 0.3s; }
+        input[type="text"]:focus { border-color: #007bff; outline: none; }
+        button { width: 100%; padding: 12px; background-color: #007bff; color: white; border: none; border-radius: 6px; cursor: pointer; font-size: 16px; font-weight: bold; transition: background-color 0.3s; }
+        button:hover { background-color: #0056b3; }
+    </style>
+</head>
+<body>
+
+<div class="card">
+    <div class="stepper">
+        <span class="active">1. Địa chỉ</span>
+        <span>2. Voucher</span>
+        <span>3. Thanh toán</span>
+    </div>
+
+    <h2>Nhập địa chỉ giao hàng</h2>
+
+    <form th:action="@{/order/step1}" th:object="${order}" method="post">
+        <div class="form-group">
+            <label for="address">Địa chỉ chi tiết:</label>
+            <input type="text" id="address" th:field="*{address}" placeholder="Nhập số nhà, tên đường..." required />
+        </div>
+        <button type="submit">Tiếp tục</button>
+    </form>
+</div>
+
+</body>
+</html>

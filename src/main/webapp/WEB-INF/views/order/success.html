@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <title>Đặt hàng thành công</title>
+    <style>
+        body { font-family: 'Segoe UI', Arial, sans-serif; background-color: #f4f4f9; display: flex; justify-content: center; align-items: center; min-height: 100vh; margin: 0; color: #333; }
+        .card { background-color: white; padding: 50px 40px; border-radius: 12px; box-shadow: 0 8px 16px rgba(0,0,0,0.08); width: 100%; max-width: 450px; text-align: center; }
+        .icon { font-size: 60px; color: #28a745; margin-bottom: 20px; }
+        h2 { margin-top: 0; color: #28a745; font-size: 24px; }
+        p { color: #666; line-height: 1.6; margin-bottom: 30px; }
+        .btn-home { display: inline-block; padding: 12px 30px; background-color: #007bff; color: white; text-decoration: none; border-radius: 6px; font-weight: bold; transition: background-color 0.3s; }
+        .btn-home:hover { background-color: #0056b3; }
+    </style>
+</head>
+<body>
+
+<div class="card">
+    <div class="icon">✓</div>
+    <h2>Thanh toán thành công!</h2>
+    <p>Cảm ơn bạn đã mua sắm. Đơn hàng của bạn đã được ghi nhận và bộ nhớ hệ thống (Session) đã được giải phóng an toàn.</p>
+
+    <a th:href="@{/}" class="btn-home">Trở về Trang chủ</a>
+</div>
+
+</body>
+</html>
